@@ -1,0 +1,17 @@
+{
+  "name": "hospitalsh-v2",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Documentation-first TypeScript rebuild of HospitalSH.",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "phase0:check": "node scripts/phase0-check.mjs",
+    "docs:check": "node scripts/docs-check.mjs",
+    "typecheck": "node -e \"console.log('Typecheck placeholder: no TypeScript applications exist in Phase 0.')\"",
+    "lint": "node -e \"console.log('Lint placeholder: no application lint configuration exists in Phase 0.')\"",
+    "test": "node -e \"console.log('Test placeholder: no application test suites exist in Phase 0.')\""
+  }
+}
