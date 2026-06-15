@@ -9,9 +9,19 @@
   ],
   "scripts": {
     "phase0:check": "node scripts/phase0-check.mjs",
+    "phase1:check": "node scripts/phase1-check.mjs",
     "docs:check": "node scripts/docs-check.mjs",
-    "typecheck": "node -e \"console.log('Typecheck placeholder: no TypeScript applications exist in Phase 0.')\"",
-    "lint": "node -e \"console.log('Lint placeholder: no application lint configuration exists in Phase 0.')\"",
-    "test": "node -e \"console.log('Test placeholder: no application test suites exist in Phase 0.')\""
+    "dev": "node scripts/dev.mjs",
+    "dev:web": "npm run dev --workspace=@hospitalsh/web",
+    "dev:api": "npm run dev --workspace=@hospitalsh/api",
+    "build": "npm run build:api && npm run build:web",
+    "build:web": "npm run build --workspace=@hospitalsh/web",
+    "build:api": "npm run build --workspace=@hospitalsh/api",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
   }
 }

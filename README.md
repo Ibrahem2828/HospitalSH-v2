@@ -4,16 +4,16 @@ HospitalSH v2 is a documentation-first TypeScript rebuild of the existing Hospit
 
 ## Current phase
 
-Phase 0: Foundation and documentation.
+Phase 1: Supabase setup and application scaffolding.
 
-This phase establishes repository boundaries, records architecture decisions, and defines the rebuild roadmap. It intentionally contains no application scaffolding, dependencies, database schema, or business logic.
+The repository now contains executable Next.js and NestJS shells, health checks, and public-key-only Supabase SSR helpers. It still contains no business modules or database schema.
 
 ## Architecture decision
 
 HospitalSH v2 will use a modular npm-workspace monorepo:
 
-- `apps/web`: future Next.js App Router frontend.
-- `apps/api`: future NestJS or dedicated TypeScript API.
+- `apps/web`: Next.js App Router frontend shell.
+- `apps/api`: NestJS API shell.
 - `packages/contracts`: shared TypeScript types and Zod schemas.
 - `packages/database`: future database integration, migrations, and server-side data access.
 - `packages/config`: shared tooling and configuration.
@@ -30,7 +30,31 @@ The TypeScript backend will own authorization enforcement, validation, workflows
 
 The rebuild must preserve the same existing features only. No feature expansion or unapproved scope changes are permitted.
 
-## Phase 0 output
+## Application commands
+
+Install dependencies from the repository root, then run either application:
+
+```bash
+npm install
+npm run dev:web
+npm run dev:api
+```
+
+The web application runs on `http://localhost:3000` and the API defaults to `http://localhost:3001`. `npm run dev` starts both processes.
+
+## Validation
+
+```bash
+npm run phase0:check
+npm run phase1:check
+npm run docs:check
+npm run typecheck
+npm run lint
+npm test
+npm run build
+```
+
+## Repository structure
 
 ```text
 HospitalSH-v2/
@@ -50,15 +74,14 @@ HospitalSH-v2/
 `-- README.md
 ```
 
-## Commands
+## Not implemented yet
 
-```bash
-npm run phase0:check
-npm run docs:check
-```
-
-The `typecheck`, `lint`, and `test` scripts are safe placeholders until application packages exist.
+- Database schema, migrations, tables, or seed data.
+- Real authentication screens, roles, or permissions.
+- Business modules including patients, clinical workflows, inventory, purchasing, and reports.
+- API database or Supabase administrative integration.
+- Real environment values.
 
 ## Next phase
 
-Phase 1 will configure Supabase and scaffold the applications. Package installation and real environment configuration belong to that phase, not Phase 0.
+Phase 2 will design the database schema from verified existing HospitalSH behavior before any database objects are created.

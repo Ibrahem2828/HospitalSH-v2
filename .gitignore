@@ -12,6 +12,10 @@ coverage/
 .env
 .env.*
 !.env.example
+!**/.env.local.example
+apps/web/.env.local
+apps/api/.env
+apps/api/.env.local
 
 # Logs
 logs/

@@ -3,6 +3,7 @@ import path from "node:path";
 
 const requiredDocs = [
   "00-PHASE-0-FOUNDATION.md",
+  "01-PHASE-1-SUPABASE-AND-SCAFFOLDING.md",
   "BACKEND_REBUILD_ANALYSIS.md",
   "BACKEND_REBUILD_PLAN.md",
   "API_CONTRACT.md",

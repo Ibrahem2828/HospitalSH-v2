@@ -14,13 +14,15 @@ This roadmap preserves existing HospitalSH capabilities without feature expansio
 
 ## Phase 1: Supabase setup
 
-**Goal:** Establish approved Supabase environments and integration boundaries.
+**Status:** Complete. Phase 1 validation passed.
 
-**Deliverables:** Local/deployed environment strategy, web integration dependencies, client/server initialization patterns, environment validation, and documented secret handling.
+**Goal:** Establish the Supabase web integration boundary and executable application foundations without creating database objects or business behavior.
 
-**Done criteria:** Connections work in approved environments; browser and server credentials are separated; no secrets are committed; setup is reproducible.
+**Deliverables:** Next.js and NestJS application shells, web-scoped Supabase SSR dependencies and helpers, environment examples, health checks, workspace commands, validation scripts, and documented secret handling.
 
-**Risks:** Secret exposure, incorrect client/server key usage, and coupling application logic directly to infrastructure.
+**Done criteria:** Both applications build and report health; public and server-only credential boundaries are documented; Supabase helpers use publishable values only; no secrets, schema, or business features are committed; setup is reproducible.
+
+**Risks:** Secret exposure, incorrect client/server key usage, coupling application logic directly to infrastructure, and the future migration from Next.js 15 middleware to the Next.js 16 proxy convention.
 
 ## Phase 2: Database schema design
 
